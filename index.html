@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#19191b"><title>陈嘉程 · 2026 视觉设计作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eee;background:#131315;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden;--orange:#ff763d;--bar:56px;--side:clamp(166px,15vw,238px)}
+button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:7px;padding:0;gap:8px;height:34px;min-width:34px}
+button:hover{background:#ffffff14}button:disabled{opacity:.28;cursor:default;background:none}button:focus-visible{outline:2px solid var(--orange)}
+svg{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#212123;border-bottom:1px solid #ffffff13}
+header div{display:flex;align-items:center;gap:10px}header b{font-weight:550;letter-spacing:.5px}header i{width:1px;height:17px;background:#ffffff26;margin:0 6px}
+#pager{position:absolute;left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums;gap:5px}
+#pager span{color:#949499}#num{font-weight:550}#pager output{display:flex;gap:9px;align-items:center;padding:0 6px}
+#present{padding:0 12px;background:#ffffff0e;border:1px solid #ffffff16}#present:hover{background:#ffffff1f}#present svg{width:15px;fill:currentColor;stroke:none}
+main{display:flex;height:calc(100dvh - var(--bar))}
+nav{width:var(--side);flex:none;overflow:auto;scrollbar-width:thin;scrollbar-color:#525255 transparent;background:#1d1d20;border-right:1px solid #ffffff10;padding:17px 14px 20px 9px}
+nav button{position:relative;width:100%;height:auto;gap:10px;margin-bottom:15px;color:#95959c;font-size:12px;font-variant-numeric:tabular-nums;justify-content:start}
+nav button span{width:19px;text-align:right;flex:none}
+nav img{display:block;width:calc(100% - 29px);aspect-ratio:16/9;border-radius:4px;outline:1px solid #ffffff18}
+nav button:hover{background:transparent;color:white}nav button:hover img{outline-color:#aaa}
+nav button[aria-current=true]{color:var(--orange);font-weight:650}nav button[aria-current=true] img{outline:2px solid var(--orange);outline-offset:2px}
+nav em{position:absolute;right:4px;bottom:4px;background:#101012dc;border-radius:4px;padding:3px 5px;color:white;font:10px Arial}
+section{flex:1;min-width:0;min-height:0;display:grid;place-items:center;padding:clamp(14px,2.6vw,52px);container-type:size;touch-action:pan-y}
+article{width:min(100cqw,177.777778cqh);aspect-ratio:16/9;position:relative;box-shadow:0 6px 28px #0004}
+#slide{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+.hidden nav,.show header,.show nav{display:none}.show main{height:100dvh;background:black}.show section{padding:0}
+#leave{position:fixed;right:16px;top:14px;background:#151518bd;display:none}.show #leave{display:flex;opacity:.35}.show #leave:hover{opacity:1}
+.hit{position:absolute;transform:translate(-50%,-50%);background:#131317d9;border-radius:50%;height:clamp(30px,4cqw,58px);aspect-ratio:1;min-width:0;box-shadow:0 1px 9px #0004}
+.hit:hover{background:#ef632a}.hit svg{fill:white;stroke:none;width:52%;height:52%}
+.hit.original{height:8%;width:52%;background:transparent;box-shadow:none;border-radius:0;height:51%}.original:hover{outline:2px solid #ffffff9c}
+dialog{background:transparent;color:white;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog[open]{display:grid;place-items:center}dialog::backdrop{background:#080809f5}#close{position:absolute;right:18px;top:12px;background:#ffffff20;z-index:1}
+video{width:min(90vw,150vh);max-height:83dvh;background:black}
+#stickers{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;padding:3vw;background:#edf7fe;border-radius:12px;width:min(90vw,160vh)}#stickers img{width:100%}
+@media(max-width:760px){body{--bar:48px}header{padding:0 8px}header i,header b,#present span,#expand{display:none}#present{padding:0 8px}section{padding:6px}nav{width:130px;padding:11px 9px 10px 2px}nav button{gap:6px}nav img{width:calc(100% - 25px)}#stickers{grid-template-columns:repeat(2,1fr);width:min(90vw,31vh)}}
+@media(max-width:760px) and (orientation:portrait){main{flex-direction:column-reverse}nav{display:flex;width:100%;overflow-y:hidden;padding:14px 14px 8px;gap:14px}nav button{flex:none;width:108px;flex-direction:column-reverse;margin:0}nav img{width:100%}nav button span{text-align:center}nav em{bottom:24px}}
+</style></head><body>
+<header><div><button id="side" title="切换缩略图" aria-label="切换缩略图"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 8h1M5 12h1M5 16h1"/></svg></button><i></i><b>陈嘉程 · 视觉设计作品集</b></div>
+<div id="pager"><button id="prev" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><output><strong id="num">01</strong><span>/</span><span>43</span></output><button id="next" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<div><button id="present" title="演示" aria-label="演示"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg><span>演示</span></button><button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
+<main><nav aria-label="页面缩略图"></nav><section><article><img id="slide" alt="作品集封面" draggable="false" src="01.jpg"></article></section></main>
+<button id="leave" aria-label="退出演示">✕</button><dialog><button id="close" aria-label="关闭">✕</button><div id="content"></div></dialog>
+<script src="app.js"></script></body></html>
