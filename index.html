@@ -39,10 +39,16 @@ video{width:min(90vw,150vh);max-height:83dvh;background:black}
 #stickers{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;padding:3vw;background:#edf7fe;border-radius:12px;width:min(90vw,160vh)}#stickers img{width:100%}
 @media(max-width:760px){body{--bar:48px}header{padding:0 8px}header i,header b,#present span,#expand{display:none}#present{padding:0 8px}section{padding:6px}nav{width:130px;padding:11px 9px 10px 2px}nav button{gap:6px}nav img{width:calc(100% - 25px)}#stickers{grid-template-columns:repeat(2,1fr);width:min(90vw,31vh)}}
 @media(max-width:760px) and (orientation:portrait){main{flex-direction:column-reverse}nav{display:flex;width:100%;overflow-y:hidden;padding:14px 14px 8px;gap:14px}nav button{flex:none;width:108px;flex-direction:column-reverse;margin:0}nav img{width:100%}nav button span{text-align:center}nav em{bottom:24px}}
+#stickers{gap:min(2vw,2dvh);padding:min(3vw,3dvh);width:min(90vw,160dvh)}
+#stickers.first{grid-template-columns:repeat(4,1fr);width:min(90vw,132dvh)}
+#stickers img{aspect-ratio:1;object-fit:contain}
+@media(orientation:landscape){#stickers{grid-template-columns:repeat(5,1fr)}}
+@media(orientation:portrait){#stickers,#stickers.first{grid-template-columns:repeat(2,1fr);width:min(90vw,31dvh)}#stickers.first{width:min(90vw,39dvh)}}
 </style></head><body>
 <header><div><button id="side" title="切换缩略图" aria-label="切换缩略图"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 8h1M5 12h1M5 16h1"/></svg></button><i></i><b>陈嘉程 · 视觉设计作品集</b></div>
 <div id="pager"><button id="prev" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><output><strong id="num">01</strong><span>/</span><span>43</span></output><button id="next" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
 <div><button id="present" title="演示" aria-label="演示"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg><span>演示</span></button><button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
 <main><nav aria-label="页面缩略图"></nav><section><article><img id="slide" alt="作品集封面" draggable="false" src="01.jpg"></article></section></main>
 <button id="leave" aria-label="退出演示">✕</button><dialog><button id="close" aria-label="关闭">✕</button><div id="content"></div></dialog>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=qbot28"></script></body></html>
+

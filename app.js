@@ -5,6 +5,8 @@ const clips={
  20:[['20a',15.65,50.3,'无畏契约手游 · 动态浮层',[22.3,86]],['20b',39.55,86.9,'无畏契约手游 · 动态横幅',[15.6,12.6]]],
  25:[['25',85.55,55.1,'新春送福气 · 弹窗动效',[19.5,75.5]]],
  27:[[5,82,85,'暴击 Q 币节']],
+ 30:[['first',95,10,'一期表情']],
+ 31:[['exam',95,18.8,'高考表情'],['daily',95,48.6,'日常表情']],
  32:[['stickers',95,10,'动态表情']],
  33:[['33',71.3,48.7,'Qbot 品宣视频',[52,52]]]
 }
@@ -13,9 +15,23 @@ const title=n=>n===1?'封面':n===2?'个人介绍':n===3?'目录':n<=12?'主题�
 function play(id,name){
  content.replaceChildren()
  dialog.showModal()
- if(id==='stickers'){
+ const sets={
+  first:[[0,3,7,2,6,1,4,5],'Hi 心动 赞 冲冲冲 灵光一现 OK 思考中 时来运转'],
+  exam:[[23,24,27,21,22,29,20,28,26,25],'好运锦鲤 旗开得胜 考神附体 前橙似锦 加分 金榜题名 一举夺魁 超常发挥 爆赞 照亮前程'],
+  daily:[[9,19,11,14,12,13,15,18,16,8],'马上 超赞 你真牛 好啊 听到了 大展鸿图 妙啊 用心服务 懂审美 休息一会'],
+  stickers:[[4,2,12,7,14,15,0,1,9,3],'']
+ }
+ if(sets[id]){
   const grid=document.createElement('div');grid.id='stickers'
-  for(const i of [4,2,12,7,14,15,0,1,9,3]){let img=new Image();img.alt='Qbot 动态表情';img.src='g'+i+'.webp';grid.append(img)}
+  const [ids,labels]=sets[id]
+  const names=labels.split(' ')
+  grid.className=id
+  ids.forEach((i,j)=>{
+   const img=new Image()
+   img.alt=names[j]||'Qbot 动态表情'
+   img.src=(id==='stickers'?'g':'q')+i+'.webp'
+   grid.append(img)
+  })
   content.append(grid)
  }else{
   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=id+'.mp4';v.title=name
@@ -113,3 +129,4 @@ const route=()=>go(/^#\d+$/.test(location.hash)?Number(location.hash.slice(1)):1
 window.onhashchange=route;route()
 
 })();
+
